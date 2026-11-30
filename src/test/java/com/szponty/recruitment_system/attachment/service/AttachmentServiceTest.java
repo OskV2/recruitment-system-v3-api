@@ -8,7 +8,7 @@ import com.szponty.recruitment_system.attachment.model.AttachmentStatus;
 import com.szponty.recruitment_system.attachment.repository.AttachmentRepository;
 import com.szponty.recruitment_system.common.exception.BadRequestException;
 import com.szponty.recruitment_system.common.exception.InvalidEntityStateException;
-import com.szponty.recruitment_system.common.exception.ResourceNotFoundException;
+import com.szponty.recruitment_system.common.exception.NotFoundException;
 import com.szponty.recruitment_system.jobApplication.model.JobApplication;
 import com.szponty.recruitment_system.jobApplication.repository.JobApplicationRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -156,10 +156,10 @@ public class AttachmentServiceTest {
         );
 
         when(jobApplicationRepository.getOrThrow(jobApplicationId, "JobApplication"))
-                .thenThrow(new ResourceNotFoundException("JobApplication", jobApplicationId));
+                .thenThrow(new NotFoundException("JobApplication with id " + jobApplicationId + " not found"));
 
         assertThrows(
-                ResourceNotFoundException.class,
+                NotFoundException.class,
                 () -> attachmentService.initiateUpload(jobApplicationId, request)
         );
 
@@ -202,10 +202,10 @@ public class AttachmentServiceTest {
         UUID attachmentId = UUID.randomUUID();
 
         when(attachmentRepository.getOrThrow(attachmentId, "Attachment"))
-                .thenThrow(new ResourceNotFoundException("Attachment", attachmentId));
+                .thenThrow(new NotFoundException("Attachment with id " + attachmentId + " not found"));
 
         assertThrows(
-                ResourceNotFoundException.class,
+                NotFoundException.class,
                 () -> attachmentService.confirmUpload(attachmentId)
         );
     }
@@ -245,10 +245,10 @@ public class AttachmentServiceTest {
         UUID attachmentId = UUID.randomUUID();
 
         when(attachmentRepository.getOrThrow(attachmentId, "Attachment"))
-                .thenThrow(new ResourceNotFoundException("Attachment", attachmentId));
+                .thenThrow(new NotFoundException("Attachment with id " + attachmentId + " not found"));
 
         assertThrows(
-                ResourceNotFoundException.class,
+                NotFoundException.class,
                 () -> attachmentService.getDownloadUrl(attachmentId)
         );
     }
