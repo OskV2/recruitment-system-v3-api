@@ -23,8 +23,8 @@ import static org.hamcrest.Matchers.hasSize;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -77,7 +77,7 @@ class BenefitControllerTest {
         when(benefitService.update(any(UUID.class), any(DictionaryItemRequest.class)))
                 .thenThrow(new NotFoundException("Benefit not found"));
 
-        mockMvc.perform(put("/api/dictionary/benefit/{id}", UUID.randomUUID())
+        mockMvc.perform(patch("/api/dictionary/benefit/{id}", UUID.randomUUID())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"name": "Multisport", "description": "Sports card"}
