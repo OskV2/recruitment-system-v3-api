@@ -14,6 +14,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -88,16 +89,23 @@ public class BenefitRepositoryTest {
 
     @Test
     void shouldNotReturnDeletedBenefits() {
-        benefitRepository.save(
+        Benefit deleted = benefitRepository.save(
                 Benefit.builder()
                         .name("Deleted benefit")
                         .deleted(true)
                         .build()
         );
+        Benefit active = benefitRepository.save(
+                Benefit.builder()
+                        .name("Active benefit")
+                        .build()
+        );
 
-        List<Benefit> result =
-                benefitRepository.findAllByDeletedFalse();
+        List<UUID> resultIds = benefitRepository.findAllByDeletedFalse().stream()
+                .map(Benefit::getId)
+                .toList();
 
-        assertTrue(result.isEmpty());
+        assertTrue(resultIds.contains(active.getId()));
+        assertFalse(resultIds.contains(deleted.getId()));
     }
 }
