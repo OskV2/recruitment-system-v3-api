@@ -85,7 +85,6 @@ public class InterviewService {
         }
 
         Interview interview = Interview.builder()
-                .jobApplication(step.getJobApplication())
                 .jobApplicationStep(step)
                 .recruiter(recruiter)
                 .scheduledStart(request.scheduledStart())
@@ -158,7 +157,6 @@ public class InterviewService {
         if (candidateRelevantChange) {
             eventPublisher.publishEvent(new InterviewRescheduledEvent(
                     interview.getId(),
-                    interview.getJobApplication().getId(),
                     oldStart, interview.getScheduledStart(),
                     oldEnd, interview.getScheduledEnd(),
                     oldLocation, interview.getLocation(),

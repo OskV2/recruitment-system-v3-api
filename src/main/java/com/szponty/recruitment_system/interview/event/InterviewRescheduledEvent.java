@@ -5,7 +5,6 @@ import java.util.UUID;
 
 public record InterviewRescheduledEvent(
         UUID interviewId,
-        UUID jobApplicationId,
         LocalDateTime oldScheduledStart,
         LocalDateTime newScheduledStart,
         LocalDateTime oldScheduledEnd,

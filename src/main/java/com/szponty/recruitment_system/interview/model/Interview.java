@@ -26,10 +26,6 @@ public class Interview {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @ManyToOne
-    @JoinColumn(name = "job_application_id")
-    private JobApplication jobApplication;
-
     @OneToOne
     @JoinColumn(name = "job_application_step_id")
     private JobApplicationStep jobApplicationStep;
