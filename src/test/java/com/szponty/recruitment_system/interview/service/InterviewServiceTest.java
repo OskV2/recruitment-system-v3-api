@@ -1,7 +1,7 @@
 package com.szponty.recruitment_system.interview.service;
 
 import com.szponty.recruitment_system.common.exception.InvalidEntityStateException;
-import com.szponty.recruitment_system.common.exception.ResourceNotFoundException;
+import com.szponty.recruitment_system.common.exception.NotFoundException;
 import com.szponty.recruitment_system.interview.DTO.CreateInterviewRequest;
 import com.szponty.recruitment_system.interview.DTO.InterviewResponse;
 import com.szponty.recruitment_system.interview.DTO.UpdateInterviewRequest;
@@ -92,9 +92,9 @@ class InterviewServiceTest {
         UUID id = UUID.randomUUID();
 
         when(interviewRepository.getOrThrow(id, "Interview"))
-                .thenThrow(new ResourceNotFoundException("Interview", id));
+                .thenThrow(new NotFoundException("Interview with ID:" + id + " has not been found."));
 
-        assertThrows(ResourceNotFoundException.class, () -> interviewService.getInterviewById(id));
+        assertThrows(NotFoundException.class, () -> interviewService.getInterviewById(id));
     }
 
     // ---------- getInterviewsForJobApplication ----------
@@ -277,10 +277,10 @@ class InterviewServiceTest {
         UpdateInterviewRequest request = new UpdateInterviewRequest(null, null, null, null, null, null);
 
         when(interviewRepository.getOrThrow(interviewId, "Interview"))
-                .thenThrow(new ResourceNotFoundException("Interview", interviewId));
+                .thenThrow(new NotFoundException("Interview with ID: " + interviewId + " has not been found." ));
 
         assertThrows(
-                ResourceNotFoundException.class,
+                NotFoundException.class,
                 () -> interviewService.updateInterviewDetails(interviewId, request)
         );
     }
@@ -470,10 +470,10 @@ class InterviewServiceTest {
         UUID interviewId = UUID.randomUUID();
 
         when(interviewRepository.getOrThrow(interviewId, "Interview"))
-                .thenThrow(new ResourceNotFoundException("Interview", interviewId));
+                .thenThrow(new NotFoundException("Interview with ID: " + interviewId + " has not been found."));
 
         assertThrows(
-                ResourceNotFoundException.class,
+                NotFoundException.class,
                 () -> interviewService.deleteInterview(interviewId)
         );
     }
@@ -511,10 +511,10 @@ class InterviewServiceTest {
         UUID interviewId = UUID.randomUUID();
 
         when(interviewRepository.getOrThrow(interviewId, "Interview"))
-                .thenThrow(new ResourceNotFoundException("Interview", interviewId));
+                .thenThrow(new NotFoundException("Interview with ID: " + interviewId + " has not been found."));
 
         assertThrows(
-                ResourceNotFoundException.class,
+                NotFoundException.class,
                 () -> interviewService.restoreInterview(interviewId)
         );
     }

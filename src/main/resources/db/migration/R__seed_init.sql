@@ -39,7 +39,8 @@ VALUES ('11111111-1111-1111-1111-111111111111',
         TRUE,
         FALSE,
         FALSE,
-        FALSE);
+        FALSE)
+    ON CONFLICT DO NOTHING;
 
 -- DEPARTMENTS
 
@@ -54,7 +55,8 @@ VALUES ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
         'Human Resources'),
        ('cccccccc-cccc-cccc-cccc-cccccccccccc',
         'Finance',
-        'Finance Department');
+        'Finance Department')
+    ON CONFLICT DO NOTHING;
 
 -- USERS
 
@@ -101,47 +103,54 @@ VALUES ('d1111111-1111-1111-1111-111111111111',
         '33333333-3333-3333-3333-333333333333',
         'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
         NOW(),
-        NOW());
+        NOW())
+    ON CONFLICT DO NOTHING;
 
 
 -- CONTRACT TYPES
 
 INSERT INTO contract_type(id, name, description)
 VALUES ('10000000-0000-0000-0000-000000000001', 'B2B', 'Business to Business'),
-       ('10000000-0000-0000-0000-000000000002', 'UOP', 'Employment contract');
+       ('10000000-0000-0000-0000-000000000002', 'UOP', 'Employment contract')
+    ON CONFLICT DO NOTHING;
 
 -- LOCATIONS
 
 INSERT INTO location(id, city, country)
 VALUES ('20000000-0000-0000-0000-000000000001', 'Warsaw', 'Poland'),
-       ('20000000-0000-0000-0000-000000000002', 'Krakow', 'Poland');
+       ('20000000-0000-0000-0000-000000000002', 'Krakow', 'Poland')
+    ON CONFLICT DO NOTHING;
 
 -- FTE
 
 INSERT INTO full_time_equivalent(id, name)
 VALUES ('30000000-0000-0000-0000-000000000001', '1.0'),
-       ('30000000-0000-0000-0000-000000000002', '0.5');
+       ('30000000-0000-0000-0000-000000000002', '0.5')
+    ON CONFLICT DO NOTHING;
 
 -- WORK MODEL
 
 INSERT INTO work_model(id, name)
 VALUES ('40000000-0000-0000-0000-000000000001', 'Remote'),
        ('40000000-0000-0000-0000-000000000002', 'Hybrid'),
-       ('40000000-0000-0000-0000-000000000003', 'Office');
+       ('40000000-0000-0000-0000-000000000003', 'Office')
+    ON CONFLICT DO NOTHING;
 
 -- BENEFITS
 
 INSERT INTO benefit(id, name)
 VALUES ('50000000-0000-0000-0000-000000000001', 'Private Healthcare'),
        ('50000000-0000-0000-0000-000000000002', 'Multisport'),
-       ('50000000-0000-0000-0000-000000000003', 'Training Budget');
+       ('50000000-0000-0000-0000-000000000003', 'Training Budget')
+    ON CONFLICT DO NOTHING;
 
 INSERT INTO recruitment_process(id,
                                 name,
                                 description)
 VALUES ('60000000-0000-0000-0000-000000000001',
         'Standard IT Recruitment',
-        'Default recruitment process');
+        'Default recruitment process')
+    ON CONFLICT DO NOTHING;
 
 INSERT INTO recruitment_process_version(
     id,
@@ -154,7 +163,8 @@ VALUES (
            '60000000-0000-0000-0000-000000000001',
            1,
            TRUE
-       );
+       )
+    ON CONFLICT DO NOTHING;
 
 INSERT INTO process_step(
     id,
@@ -180,7 +190,8 @@ VALUES
         'Technical Interview',
         TRUE,
         TRUE
-    );
+    )
+    ON CONFLICT DO NOTHING;
 
 INSERT INTO process_version_step(
     recruitment_process_version_id,
@@ -202,7 +213,8 @@ VALUES
         '70000000-0000-0000-0000-000000000001',
         '80000000-0000-0000-0000-000000000003',
         3
-    );
+    )
+    ON CONFLICT DO NOTHING;
 
 INSERT INTO job_offer(id,
                       name,
@@ -243,14 +255,16 @@ VALUES ('90000000-0000-0000-0000-000000000001',
         3,
         '70000000-0000-0000-0000-000000000001',
         'd2222222-2222-2222-2222-222222222222',
-        'd2222222-2222-2222-2222-222222222222');
+        'd2222222-2222-2222-2222-222222222222')
+    ON CONFLICT DO NOTHING;
 
 
 INSERT INTO job_offer_benefit(job_offer_id, benefit_id)
 VALUES ('90000000-0000-0000-0000-000000000001',
         '50000000-0000-0000-0000-000000000001'),
        ('90000000-0000-0000-0000-000000000001',
-        '50000000-0000-0000-0000-000000000002');
+        '50000000-0000-0000-0000-000000000002')
+    ON CONFLICT DO NOTHING;
 
 INSERT INTO job_application(id,
                             public_token,
@@ -271,7 +285,8 @@ VALUES ('a0000000-0000-0000-0000-000000000001',
         'jan.kowalski@test.com',
         '+48123123123',
         'https://github.com/jankowalski',
-        'IN_PROGRESS');
+        'IN_PROGRESS')
+    ON CONFLICT DO NOTHING;
 
 
 INSERT INTO job_application_step(id,
@@ -287,7 +302,8 @@ VALUES ('b0000000-0000-0000-0000-000000000001',
         1,
         'CURRENT',
         NOW(),
-        'd2222222-2222-2222-2222-222222222222');
+        'd2222222-2222-2222-2222-222222222222')
+    ON CONFLICT DO NOTHING;
 
 INSERT INTO interview(id,
                       job_application_id,
@@ -304,7 +320,8 @@ VALUES ('c0000000-0000-0000-0000-000000000001',
         NOW() + INTERVAL '2 day',
         NOW() + INTERVAL '2 day' + INTERVAL '1 hour',
         'Google Meet',
-        'https://meet.google.com/test');
+        'https://meet.google.com/test')
+    ON CONFLICT DO NOTHING;
 
 
 -- DODATKOWY REKRUTER (do testowania getAssignedInterviews per recruiter)
@@ -330,7 +347,8 @@ VALUES ('d4444444-4444-4444-4444-444444444444',
         '22222222-2222-2222-2222-222222222222',
         'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb',
         NOW(),
-        NOW());
+        NOW())
+    ON CONFLICT DO NOTHING;
 
 -- DODATKOWE APLIKACJE (na tę samą ofertę co istniejąca)
 
@@ -383,7 +401,8 @@ VALUES
      '90000000-0000-0000-0000-000000000001',
      '70000000-0000-0000-0000-000000000001',
      'Kasia', 'Lewandowska', 'kasia.lewandowska@test.com',
-     '+48555666777', 'https://github.com/kasialewandowska', 'IN_PROGRESS');
+     '+48555666777', 'https://github.com/kasialewandowska', 'IN_PROGRESS')
+    ON CONFLICT DO NOTHING;
 
 -- KROKI APLIKACJI
 
@@ -468,7 +487,8 @@ VALUES
      '80000000-0000-0000-0000-000000000002',
      2, 'CURRENT',
      NOW() - INTERVAL '1 day', 'd4444444-4444-4444-4444-444444444444',
-     NULL, NULL, NULL, NULL, NULL, NULL);
+     NULL, NULL, NULL, NULL, NULL, NULL)
+    ON CONFLICT DO NOTHING;
 
 -- INTERVIEWS
 
@@ -521,4 +541,5 @@ VALUES
      'Google Meet',
      'https://meet.google.com/kasia-hr',
      'Candidate asked to reschedule, then withdrew',
-     TRUE);
+     TRUE)
+    ON CONFLICT DO NOTHING;
