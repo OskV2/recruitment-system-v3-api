@@ -33,10 +33,6 @@ public class JobApplication {
     @JoinColumn(name = "job_offer_id")
     private JobOffer jobOffer;
 
-    @ManyToOne
-    @JoinColumn(name = "recruitment_process_version_id")
-    private RecruitmentProcessVersion recruitmentProcessVersion;
-
     private String firstName;
 
     private String lastName;
